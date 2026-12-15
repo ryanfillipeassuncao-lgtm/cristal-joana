@@ -1,0 +1,1 @@
+Abra index.html no navegador. Site estático responsivo, sem backend. O botão de doação abre um aviso porque as imagens não fornecem chave PIX ou checkout verificável. Substitua assets/joana-foto.jpg por uma foto original autorizada para melhor qualidade. Textos e valores foram reproduzidos das capturas fornecidas e devem ser conferidos pelos responsáveis antes de publicar.

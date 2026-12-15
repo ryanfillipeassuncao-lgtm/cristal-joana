@@ -1,0 +1,37 @@
+CAMPANHA CRISTAL JOANA — PROJETO COM BACKEND INICIAL
+
+O QUE FOI PREPARADO
+- Site estático original preservado.
+- Seleção de doação de R$ 10, 20, 30, 50, 100 e 200.
+- Backend Node.js/Express para manter as chaves fora do navegador.
+- Rota POST /api/pix/create como ponto de integração.
+- Rota POST /api/webhooks/sigilopay com validação de token.
+- Arquivo .env.example para variáveis privadas.
+
+IMPORTANTE: A INTEGRAÇÃO AINDA NÃO ESTÁ PRONTA PARA RECEBER DOAÇÕES REAIS.
+As capturas fornecidas mostram a autenticação x-public-key / x-secret-key e os
+eventos do webhook (incluindo TRANSACTION_PAID), mas NÃO mostram o endpoint de
+criação do PIX nem o schema completo da requisição/resposta. Por segurança,
+não inventamos esses campos. O backend responde 503 até que sejam preenchidos.
+
+COMO RODAR LOCALMENTE
+1. Instale Node.js 18 ou superior.
+2. Abra um terminal nesta pasta.
+3. Execute: npm install
+4. Copie .env.example para .env.
+5. Preencha as chaves e os campos somente com dados confirmados no painel/docs.
+6. Execute: npm start
+7. Abra http://localhost:3000
+
+ANTES DE PUBLICAR / ATIVAR PIX REAL
+- Confirmar na documentação da SigiloPay o endpoint exato de criação PIX.
+- Confirmar o JSON exigido e os nomes dos campos retornados para QR Code e copia e cola.
+- Mapear os campos reais em script.js.
+- Configurar o webhook na plataforma SigiloPay apontando para
+  https://SEU-DOMINIO/api/webhooks/sigilopay
+- Persistir pagamentos em banco de dados, conferir assinatura/token conforme
+  documentação oficial e garantir idempotência antes de marcar uma doação como paga.
+- Usar HTTPS e manter .env fora do repositório. Nunca colocar x-secret-key no HTML/JS.
+
+A rota de webhook atual é um esqueleto de integração: valida o token configurado e
+registra o evento, mas ainda NÃO atualiza campanha/banco de dados.
